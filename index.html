@@ -25,7 +25,7 @@
     form.addEventListener('submit',async e=>{
       e.preventDefault(); if(button.disabled)return; button.disabled=true; status.textContent='Открываем…';
       try{
-        if(!responseBytes){const r=await fetch('./demo-b5858886112184a7.bin');if(!r.ok)throw Error('fetch');responseBytes=new Uint8Array(await r.arrayBuffer());}
+        if(!responseBytes){const r=await fetch('./demo-63dfefb5cf203c56.bin');if(!r.ok)throw Error('fetch');responseBytes=new Uint8Array(await r.arrayBuffer());}
         const bytes=responseBytes, base=await crypto.subtle.importKey('raw',new TextEncoder().encode(field.value),'PBKDF2',false,['deriveKey']);
         const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes.subarray(0,16),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
         const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(16,28)},key,bytes.subarray(28));
